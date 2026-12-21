@@ -20,7 +20,7 @@ Encryption, PIN and biometric authentication, cloud backup, advanced album manag
 
 ## Development status
 
-Baseline inspected on 2026-12-21 on local `main`. Project setup and gallery state management are committed. Photo Picker integration and selected-media previews are present in the working tree and await final review, interview and commit. Persistent storage, import, integrity verification, restoration and deletion are future work. See [Roadmap](ROADMAP.md) for the execution order.
+Baseline inspected on 2026-12-21 on local `main`. Project setup and gallery state management are committed. Photo Picker integration and selected-media previews are at a progress checkpoint. The interview is complete, review findings 1–4 have been addressed in source, and the next learning task is Finding #5 (string resources and plurals). Build and device validation remain pending. Persistent storage, import, integrity verification, restoration and deletion are future work. See [Roadmap](ROADMAP.md) for the execution order.
 
 ## Local development
 

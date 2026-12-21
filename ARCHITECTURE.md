@@ -78,3 +78,14 @@ Severity reflects the selection feature as currently implemented. References bel
 - A screen preview exists; additional coverage remains a review question.
 
 These are static observations and review questions, pending the final VEIL-006 review and runtime verification.
+
+## VEIL-006 progress checkpoint — 2026-12-21
+
+This checkpoint supersedes the outstanding status and working-tree observations in the initial review handoff above. Findings #1–#4 have been reviewed in source:
+
+- #1: Scaffold padding is passed through GalleryRoute to GalleryScreen's root Column. Device insets validation remains pending.
+- #2: Coil Compose and Coil Video 3.7.0 are declared. Cached library source and service registration confirm automatic video decoder registration, MIME detection through ContentResolver, and scaled extraction when dimensions are available. ImageRequest uses remember(context, mediaUri) and a 1,000 ms frame request. Validate short videos and real picker URIs on device.
+- #3: AsyncImage has an explicit vector error drawable. Selection and removal remain independent from thumbnail decoding.
+- #4: Generic media preview accessibility description applies to photos and videos; richer metadata-aware and error semantics are deferred until media import design. Decorative button icons have no separate description.
+
+Resume at #5: move user-facing gallery text and accessibility descriptions into Android string resources; use plurals for selected media count and validate zero, one and multiple selections. The developer will implement this. Remaining review includes template cleanup, preview coverage, cache policy discussion, dependency/build and unit/device validation. VEIL-006 stays open. No fresh build or device test was observed during this session.

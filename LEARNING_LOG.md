@@ -51,3 +51,9 @@ The developer eventually answered the three final WhileSubscribed stop timeout/r
 Studied test isolation, test naming, Robolectric versus instrumentation, observable state assertions, test oracle independence, duplicate-selection edge cases, avoiding redundant assertions and unnecessary mocking/dependencies. The gallery suite contains 11 authored scenarios. See [Testing](TESTING.md) for verified inventory and historical execution caveats.
 
 Reinforce through cancellation, storage failure, integrity and recovery tests. Record each new learning milestone with a related ticket, practical evidence, remaining gap and next reinforcement exercise.
+
+## 2026-12-21 — VEIL-006 review continuation
+
+Completed the mock interview (see Interview Notes) and reviewed fixes for Scaffold insets and modifier propagation, Coil video decoding, thumbnail error presentation, and generic preview accessibility. Discussed MIME type, video keyframes and scaled bitmap allocation (4K ARGB_8888 ≈ 31.64 MiB), video decoder registration and memory cache, remember dependencies and Composition lifetime versus Activity recreation, LazyColumn item disposal, and separation between thumbnail errors and media import integrity. Reinforce independent CAS reasoning and context/URI identity.
+
+**Next session resume point: VEIL-006 Finding #5 — Hardcoded Strings and Android Resources.** Developer answered the three questions on centralised resources, stringResource and pluralization correctly (9/10). Next, the developer implements string resources for all gallery labels and accessibility descriptions, and plurals for selection count (0, 1, many). Review before proceeding to #6 template cleanup and remaining validation. No implementation for #5 has been started. Do not restart the completed interview. VEIL-007 remains pending; discuss investigation objectives before implementation.

@@ -9,7 +9,7 @@ Baseline: 2026-12-21. Statuses preserve the supplied historical roadmap, with lo
 | 3 | VEIL-003 | Initialise Android project | Completed; `4b729bd` |
 | 4 | VEIL-004 | Configure Gradle and version catalog | Completed historically; subsequent local changes require validation |
 | 5 | VEIL-005 | Establish architecture and state management | Implementation completed; `8344c5d`; documentation initialised, review/approval pending |
-| 6 | VEIL-006 | Implement media selection using Photo Picker | Implementation and developer-reported manual testing completed; final review, interview and commit pending |
+| 6 | VEIL-006 | Implement media selection using Photo Picker | Implementation checkpoint; interview completed; review findings 1–4 resolved or scoped; resume at finding 5; runtime validation pending |
 | 7 | VEIL-007 | Investigate persistent SAF storage feasibility | Not started; validate persistence, provider capabilities and reinstall recovery |
 | 8 | VEIL-008 | Implement non-destructive media import | Not started; preserve source, stream data, handle partial results |
 | 9 | VEIL-009 | Implement import progress and cancellation | Not started; foreground progress, cooperative cancellation and cleanup |
@@ -28,8 +28,8 @@ Baseline: 2026-12-21. Statuses preserve the supplied historical roadmap, with lo
 - Review this documentation and approve the draft threat model separately (VEIL-002).
 - Review VEIL-005 architecture documentation against the committed implementation.
 - Complete VEIL-006 code review, address confirmed issues and validate the current dependency configuration, build, unit tests and device behaviour. See [Architecture](ARCHITECTURE.md#veil-006-review-handoff) and [Testing](TESTING.md).
-- Resume the remaining VEIL-006 interview only when requested. See [Interview notes](INTERVIEW_NOTES.md). Complete Question 2 and one final main question.
-- Commit VEIL-006 only with explicit developer permission. Then proceed to VEIL-007 in roadmap order, subject to developer approval.
+- VEIL-006 interview completed. See [Interview notes](INTERVIEW_NOTES.md). Resume the remaining code review at Finding #5 (string resources and plurals).
+- Developer authorised a progress checkpoint commit and push. Finish review and runtime validation before closing VEIL-006 and discussing VEIL-007 requirements.
 
 ## Ticket workflow
 
