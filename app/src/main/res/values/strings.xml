@@ -9,4 +9,5 @@
     <string name="gallery_clear_selection">Clear selection</string>
     <string name="gallery_remove_from_selection">Remove</string>
     <string name="gallery_media_preview_description">Selected media preview</string>
+    <string name="gallery_select_storage">Select Storage</string>
 </resources>

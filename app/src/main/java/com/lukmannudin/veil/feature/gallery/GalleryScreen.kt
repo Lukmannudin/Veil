@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddPhotoAlternate
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -46,6 +47,7 @@ fun GalleryScreen(
     modifier: Modifier,
     uiState: GalleryUiState,
     onSelectMedia: () -> Unit,
+    onSelectStorage: () -> Unit,
     onRemoveMedia: (Uri) -> Unit,
     onClearSelection: () -> Unit
 ) {
@@ -55,7 +57,8 @@ fun GalleryScreen(
         MediaSelectionHeader(
             selectedCount = uiState.selectedMedia.size,
             onSelectMedia = onSelectMedia,
-            onClearSelection = onClearSelection
+            onClearSelection = onClearSelection,
+            onSelectStorage = onSelectStorage
         )
 
         HorizontalDivider()
@@ -71,6 +74,7 @@ fun GalleryScreen(
 private fun MediaSelectionHeader(
     selectedCount: Int,
     onSelectMedia: () -> Unit,
+    onSelectStorage: () -> Unit,
     onClearSelection: () -> Unit
 ) {
     Column(
@@ -94,6 +98,20 @@ private fun MediaSelectionHeader(
             )
             Spacer(Modifier.padding(4.dp))
             Text(stringResource(R.string.gallery_select_media))
+        }
+
+        FilledTonalButton(
+            shape = RoundedCornerShape(8.dp),
+            onClick = {
+                onSelectStorage()
+            }
+        ) {
+            Icon(
+                imageVector = Icons.Filled.Storage,
+                contentDescription = null
+            )
+            Spacer(Modifier.padding(4.dp))
+            Text(stringResource(R.string.gallery_select_storage))
         }
 
         OutlinedButton(
@@ -186,7 +204,8 @@ fun GalleryScreenPreview() {
                 uiState = GalleryUiState(selectedMedia = listOf("test".toUri())),
                 onSelectMedia = {},
                 onRemoveMedia = {},
-                onClearSelection = {}
+                onClearSelection = {},
+                onSelectStorage = {},
             )
         }
     }
@@ -201,7 +220,8 @@ fun GalleryScreenPlainPreview() {
             uiState = GalleryUiState(selectedMedia = listOf("test".toUri())),
             onSelectMedia = {},
             onRemoveMedia = {},
-            onClearSelection = {}
+            onClearSelection = {},
+            onSelectStorage = {}
         )
     }
 }

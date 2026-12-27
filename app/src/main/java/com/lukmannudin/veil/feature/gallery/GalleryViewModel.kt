@@ -11,6 +11,8 @@ class GalleryViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(GalleryUiState())
     val uiState = _uiState.asStateFlow()
 
+    private var selectedStorage: Uri? = null
+
     fun selectMedia(uris: List<Uri>) {
         _uiState.update { currentState ->
             currentState.copy(selectedMedia = (currentState.selectedMedia + uris).distinct())
@@ -28,4 +30,9 @@ class GalleryViewModel : ViewModel() {
             currentState.copy(selectedMedia = emptyList())
         }
     }
+
+    fun selectStorage(uri: Uri) {
+        selectedStorage = uri
+    }
+
 }
