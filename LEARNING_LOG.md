@@ -38,7 +38,7 @@ Reinforcement priorities:
 - Composition lifecycle versus Android lifecycle.
 - How effect keys control registration and cleanup.
 
-Practical evidence: local GalleryRoute remembers its picker contract, registers a launcher and hoists state/events into GalleryScreen. Continue with the pending DisposableEffect interview question when authorised; see [Interview notes](INTERVIEW_NOTES.md). Prior AndroidX internal snippets were conceptual and not verified against the exact dependency version.
+Practical evidence: local GalleryRoute remembers its picker contract, registers a launcher and hoists state/events into GalleryScreen. The DisposableEffect interview question is complete; see [Interview notes](INTERVIEW_NOTES.md). Prior AndroidX internal snippets were conceptual and not verified against the exact dependency version.
 
 ## Flow and lifecycle
 
@@ -48,7 +48,7 @@ The developer eventually answered the three final WhileSubscribed stop timeout/r
 
 ## Testing
 
-Studied test isolation, test naming, Robolectric versus instrumentation, observable state assertions, test oracle independence, duplicate-selection edge cases, avoiding redundant assertions and unnecessary mocking/dependencies. The gallery suite contains 11 authored scenarios. See [Testing](TESTING.md) for verified inventory and historical execution caveats.
+Studied test isolation, test naming, Robolectric versus instrumentation, observable state assertions, test oracle independence, duplicate-selection edge cases, avoiding redundant assertions and unnecessary mocking/dependencies. The gallery suite contains 11 authored scenarios. See [Testing](TESTING.md) for execution results and coverage limits.
 
 Reinforce through cancellation, storage failure, integrity and recovery tests. Record each new learning milestone with a related ticket, practical evidence, remaining gap and next reinforcement exercise.
 
@@ -56,4 +56,13 @@ Reinforce through cancellation, storage failure, integrity and recovery tests. R
 
 Completed the mock interview (see Interview Notes) and reviewed fixes for Scaffold insets and modifier propagation, Coil video decoding, thumbnail error presentation, and generic preview accessibility. Discussed MIME type, video keyframes and scaled bitmap allocation (4K ARGB_8888 ≈ 31.64 MiB), video decoder registration and memory cache, remember dependencies and Composition lifetime versus Activity recreation, LazyColumn item disposal, and separation between thumbnail errors and media import integrity. Reinforce independent CAS reasoning and context/URI identity.
 
-**Next session resume point: VEIL-006 Finding #5 — Hardcoded Strings and Android Resources.** Developer answered the three questions on centralised resources, stringResource and pluralization correctly (9/10). Next, the developer implements string resources for all gallery labels and accessibility descriptions, and plurals for selection count (0, 1, many). Review before proceeding to #6 template cleanup and remaining validation. No implementation for #5 has been started. Do not restart the completed interview. VEIL-007 remains pending; discuss investigation objectives before implementation.
+## 2026-12-27 — VEIL-006 review and validation
+
+Completed findings #5 and #6. Extracted gallery labels and accessibility text, fixed English plurals, removed template composables and split the themed previews into isolated and full-screen variants. In the full-screen preview, Scaffold supplies padding that GalleryScreen applies through its modifier.
+
+- **Localization:** The developer scored 9/10 on resource and pluralization questions. Reinforce the difference between choosing a plural category and formatting the count. Omitting the formatting argument leaves the placeholder visible.
+- **Gradle:** Traced an unresolved Compose test dependency to a missing BOM in the instrumented test configuration. The developer restored it and the connected test passed with the project configuration.
+- **Storage:** The developer observed files in Download that were missing from Photo Picker. A targeted rescan cleared the pending status for four MediaStore entries. Distinguish file presence, picker visibility and the URI access granted after selection.
+- **Testing:** The developer reported manual checks passed on API 37. API 30 compatibility is deferred to VEIL-018. See [Testing](TESTING.md) for automated coverage and device evidence.
+
+**Next session: VEIL-007 — Persistent SAF Storage Investigation.** Discuss requirements and learning objectives first. Ask the developer to propose an experiment that distinguishes file survival from permission lifetime and tests rediscovery after reinstall. Revisit CAS retries and cancellation during blocking I/O in the import phase.

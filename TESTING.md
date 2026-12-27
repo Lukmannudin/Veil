@@ -1,10 +1,29 @@
 # Testing
 
-## Evidence baseline
+## VEIL-006 validation — 2026-12-27
 
-Inspected current source on 2026-12-21. Historical Gradle build and unit test tasks completed successfully per supplied project history. The developer also reported successful manual media selection. Exact historical execution counts were not independently verified, and manual results were not independently observed. Coverage measurements and concurrent stress tests have not been performed. No fresh build, unit tests, device tests or dependency resolution were run during documentation initialisation; current pass/fail status is unknown.
+Validated local changes on top of `a77ebff` on macOS (arm64). The debug build and unit tests covered the gallery, activity and string resource changes. The final connected run also included the Compose BOM fix in `app/build.gradle.kts`.
 
-A historical Robolectric native-access warning under a newer JDK was considered non-blocking and intentionally deferred. Revisit if it becomes a compatibility or reliability issue.
+| Command | Result | Coverage |
+|---|---|---|
+| `./gradlew --offline :app:assembleDebug :app:testDebugUnitTest` | Debug APK built. 12 passed, 0 failed, 0 skipped. | 11 GalleryViewModel tests and 1 template arithmetic test. |
+| `./gradlew :app:connectedDebugAndroidTest` | 1 passed, 0 failed, 0 skipped on Pixel 6 Pro emulator, Android 17 (API 37). | `ExampleInstrumentedTest.useAppContext` checks the package name only. |
+
+The initial connected run failed before execution because Gradle could not resolve a version for `ui-test-junit4`. Adding the same Compose BOM to `androidTestImplementation` fixed dependency resolution. The final run used the project configuration directly. Robolectric emitted a native-access warning and the connected run emitted a Protobuf `sun.misc.Unsafe` deprecation warning. Both tasks completed successfully.
+
+### Manual checks — Pixel 7a emulator, Android 17 (API 37)
+
+The developer reported passing the following checks:
+
+- Select images and videos together, cancel the picker, repeat overlapping selections, remove an item and clear the selection.
+- Check photo and video thumbnails, including short and large videos, and the preview error indicator.
+- Check selection counts for 0, 1 and 2 items, system bar insets, TalkBack, rotation and returning to the app.
+
+During setup, three PNGs and one video in Download had `IS_PENDING=1` in MediaStore. After a targeted rescan, all four had `IS_PENDING=0` and appeared in the system picker. The cause of the original pending state remains unknown.
+
+### Deferred compatibility check — API 30
+
+The developer deferred minimum-SDK validation. On API 30, record which picker or fallback opens, then repeat the manual checks above and capture any differences from API 37. Track this in [VEIL-018](ROADMAP.md). Process death and URI access after restart remain separate recovery scenarios.
 
 ## Existing tests
 
@@ -24,21 +43,7 @@ A historical Robolectric native-access warning under a newer JDK was considered 
 | Clearing selected media | `clearSelection_removesAllMedia` |
 | Clearing already empty selection | `clearSelection_whenEmpty_remainsEmpty` |
 
-Template `ExampleUnitTest` and `ExampleInstrumentedTest` also exist, asserting simple arithmetic and application package name respectively. This is a source inventory, not an executed test count. No feature-level Compose UI or storage tests are present in the inspected source.
-
-## Validation for VEIL-006 completion (pending)
-
-When authorised, use the wrapper with the configured SDK and JDK:
-
-```sh
-./gradlew :app:assembleDebug
-./gradlew :app:testDebugUnitTest
-./gradlew :app:connectedDebugAndroidTest
-```
-
-The last task requires a connected supported device or emulator. Inspect actual reports and dependency resolution; record commands, date, tested revision/working-tree state, OS/device, counts, failures and warnings. Current Gradle changes require verification (see [Architecture](ARCHITECTURE.md#build-configuration)).
-
-Manual checks should include mixed image/video selection; cancellation; repeated overlapping selections; removal and clear; empty state; thumbnail loading and failure; insets; TalkBack; rotation and leaving/re-entering the screen. Investigate the expected selection and URI-access behaviour after process death separately from configuration recreation. Verify at minimum API 30 and a newer supported OS, including picker availability or fallback. The current feature is a selection UI; durable import tests belong to later tickets.
+Template `ExampleUnitTest` and `ExampleInstrumentedTest` also exist, asserting simple arithmetic and application package name respectively. The current suite has no feature-level Compose UI or storage tests.
 
 ## Future storage and recovery validation
 

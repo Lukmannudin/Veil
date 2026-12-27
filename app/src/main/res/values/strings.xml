@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Veil</string>
+    <plurals name="gallery_selected_media_count">
+        <item quantity="zero">%d item selected</item>
+        <item quantity="one">%d item selected</item>
+        <item quantity="other">%d items selected</item>
+    </plurals>
+    <string name="gallery_select_media">Select Media</string>
+    <string name="gallery_clear_selection">Clear selection</string>
+    <string name="gallery_remove_from_selection">Remove</string>
+    <string name="gallery_media_preview_description">Selected media preview</string>
 </resources>

@@ -9,7 +9,7 @@ Baseline: 2026-12-21. Statuses preserve the supplied historical roadmap, with lo
 | 3 | VEIL-003 | Initialise Android project | Completed; `4b729bd` |
 | 4 | VEIL-004 | Configure Gradle and version catalog | Completed historically; subsequent local changes require validation |
 | 5 | VEIL-005 | Establish architecture and state management | Implementation completed; `8344c5d`; documentation initialised, review/approval pending |
-| 6 | VEIL-006 | Implement media selection using Photo Picker | Implementation checkpoint; interview completed; review findings 1–4 resolved or scoped; resume at finding 5; runtime validation pending |
+| 6 | VEIL-006 | Implement media selection using Photo Picker | Completed with API 30 compatibility deferred to VEIL-018. See [validation results](TESTING.md). |
 | 7 | VEIL-007 | Investigate persistent SAF storage feasibility | Not started; validate persistence, provider capabilities and reinstall recovery |
 | 8 | VEIL-008 | Implement non-destructive media import | Not started; preserve source, stream data, handle partial results |
 | 9 | VEIL-009 | Implement import progress and cancellation | Not started; foreground progress, cooperative cancellation and cleanup |
@@ -21,15 +21,14 @@ Baseline: 2026-12-21. Statuses preserve the supplied historical roadmap, with lo
 | 15 | VEIL-014 | Implement reinstall recovery | Not started; rediscover recoverable media after reselecting storage |
 | 16 | VEIL-017 | Investigate original media deletion compatibility | Not started; evaluate URI types, provider permissions, OS versions and consent |
 | 17 | VEIL-011 | Implement original media deletion with explicit consent | Not started; verified recoverable copy, operation history and consent required |
-| 18 | VEIL-018 | Perform final MVP validation | Not started; validate product scope, failure recovery and end-to-end integrity |
+| 18 | VEIL-018 | Perform final MVP validation | Not started; include deferred API 30 Photo Picker checks, product scope, failure recovery and end-to-end integrity |
 
 ## Current integration and completion gates
 
 - Review this documentation and approve the draft threat model separately (VEIL-002).
 - Review VEIL-005 architecture documentation against the committed implementation.
-- Complete VEIL-006 code review, address confirmed issues and validate the current dependency configuration, build, unit tests and device behaviour. See [Architecture](ARCHITECTURE.md#veil-006-review-handoff) and [Testing](TESTING.md).
-- VEIL-006 interview completed. See [Interview notes](INTERVIEW_NOTES.md). Resume the remaining code review at Finding #5 (string resources and plurals).
-- Developer authorised a progress checkpoint commit and push. Finish review and runtime validation before closing VEIL-006 and discussing VEIL-007 requirements.
+- VEIL-006 review and [interview](INTERVIEW_NOTES.md) are complete. The debug build, 12 unit tests and one package-name instrumented test passed. The developer reported successful manual testing on API 37. API 30 remains unverified by agreement. See [Testing](TESTING.md).
+- Next session: discuss VEIL-007 investigation objectives, provider capabilities, permission lifetime and recovery after reinstall before choosing a storage design.
 
 ## Ticket workflow
 

@@ -21,6 +21,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -29,6 +30,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -36,6 +39,7 @@ import com.lukmannudin.veil.R
 import androidx.core.net.toUri
 import coil3.request.ImageRequest
 import coil3.video.videoFrameMillis
+import com.lukmannudin.veil.ui.theme.VeilTheme
 
 @Composable
 fun GalleryScreen(
@@ -76,7 +80,7 @@ private fun MediaSelectionHeader(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text("$selectedCount media selected")
+        Text(pluralStringResource(R.plurals.gallery_selected_media_count, selectedCount, selectedCount))
 
         FilledTonalButton(
             shape = RoundedCornerShape(8.dp),
@@ -89,7 +93,7 @@ private fun MediaSelectionHeader(
                 contentDescription = null
             )
             Spacer(Modifier.padding(4.dp))
-            Text("Select Media")
+            Text(stringResource(R.string.gallery_select_media))
         }
 
         OutlinedButton(
@@ -102,7 +106,7 @@ private fun MediaSelectionHeader(
                 contentDescription = null
             )
             Spacer(Modifier.padding(4.dp))
-            Text("Clear selection")
+            Text(stringResource(R.string.gallery_clear_selection))
         }
     }
 }
@@ -152,7 +156,7 @@ private fun SelectedMediaItem(
             model = mediaRequest,
             placeholder = painterResource(R.drawable.ic_launcher_background),
             error = painterResource(R.drawable.ic_media_error),
-            contentDescription = "Selected media preview",
+            contentDescription = stringResource(R.string.gallery_media_preview_description),
             modifier = Modifier.size(200.dp),
         )
 
@@ -167,19 +171,37 @@ private fun SelectedMediaItem(
                 imageVector = Icons.Outlined.Delete,
                 contentDescription = null
             )
-            Text("Remove")
+            Text(stringResource(R.string.gallery_remove_from_selection))
+        }
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun GalleryScreenPreview() {
+    VeilTheme {
+        Scaffold { innerPadding ->
+            GalleryScreen(
+                modifier = Modifier.padding(innerPadding),
+                uiState = GalleryUiState(selectedMedia = listOf("test".toUri())),
+                onSelectMedia = {},
+                onRemoveMedia = {},
+                onClearSelection = {}
+            )
         }
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun GalleryScreenPreview() {
-    GalleryScreen(
-        modifier = Modifier,
-        uiState = GalleryUiState(selectedMedia = listOf("test".toUri())),
-        onSelectMedia = {},
-        onRemoveMedia = {},
-        onClearSelection = {}
-    )
+fun GalleryScreenPlainPreview() {
+    VeilTheme {
+        GalleryScreen(
+            modifier = Modifier,
+            uiState = GalleryUiState(selectedMedia = listOf("test".toUri())),
+            onSelectMedia = {},
+            onRemoveMedia = {},
+            onClearSelection = {}
+        )
+    }
 }
